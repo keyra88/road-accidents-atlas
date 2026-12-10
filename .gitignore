@@ -1,5 +1,6 @@
 data/raw/
-data/*.geojson
+*.geojson
+*.geojson.zip
 data/*.json
 data/*.zip
 solution/cache/

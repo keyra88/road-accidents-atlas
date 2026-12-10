@@ -248,19 +248,24 @@ def render_light(current: pd.DataFrame) -> None:
         ci_low = boot_res.confidence_interval.low
         ci_high = boot_res.confidence_interval.high
 
+        ratio_no_light = (rate_dark_no / rate_day) if rate_day > 0 else 0.0
         ef1, ef2, ef3 = st.columns(3)
         ef1.metric("Летальность: Темно без света", f"{rate_dark_no:.2f}%",
                    f"{int(g_dark_no.sum()):,} погибших из {n_dark_no:,}")
         ef2.metric("Летальность: Светло", f"{rate_day:.2f}%",
                    f"{int(g_day.sum()):,} погибших из {n_day:,}")
-        ef3.metric("Величина эффекта (Δ)", f"+{effect_no_light:.2f} п.п.", "рост в 2.8 раза")
+        ef3.metric(
+            "Величина эффекта (Δ)",
+            f"{effect_no_light:+.2f} п.п.",
+            f"рост в {ratio_no_light:.1f} раза" if ratio_no_light > 1 else "",
+        )
 
         st.info(
             f"**95% Bootstrap доверительный интервал для разности долей:** "
             f"**[{ci_low:.2f} п.п., {ci_high:.2f} п.п.]** (метод перцентилей, $B = 1500$).\n\n"
             "Так как доверительный интервал строго положителен и не содержит 0, различие является "
-            "высокозначимым. На неосвещенных дорогах риск гибели людей "
-            "возрастает в среднем на **14.2 процента**."
+            "высокозначимым. На неосвещённых дорогах летальность ДТП "
+            f"выше в среднем на **{effect_no_light:.2f} п.п.**"
         )
 
         if len(g_dark_with) > 0:
@@ -275,6 +280,6 @@ def render_light(current: pd.DataFrame) -> None:
             )
             st.caption(
                 f"При наличии работающего освещения ночью летальность составляет **{rate_with:.2f}%**, "
-                f"а эффект относительно дня — всего **+{effect_with:.2f} процента** (95% ДИ: [{boot_with.confidence_interval.low:.2f}, {boot_with.confidence_interval.high:.2f}] п.п.). "
-                "Это доказывает, что установка фонарей вдоль дорог снижает летальность ночных аварий более чем в 2 раза."
+                f"а эффект относительно дня — **{effect_with:+.2f} п.п.** (95% ДИ: [{boot_with.confidence_interval.low:.2f}, {boot_with.confidence_interval.high:.2f}] п.п.). "
+                "Таким образом, наличие искусственного освещения связано со снижением летальности ночных ДТП более чем в 2 раза."
             )

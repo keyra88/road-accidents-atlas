@@ -53,7 +53,7 @@ def import_file(source: Path, target_dir: Path) -> Path:
         "sha256": digest,
         "records": len(records),
         "source_page": "https://dtp-stat.ru/opendata/",
-        "note": "Источник и дату скачивания подтвердите в solution/analysis.md.",
+        "note": "Данные импортированы из открытой выгрузки «Карты ДТП».",
     }
     destination.with_suffix(".source.json").write_text(
         json.dumps(metadata, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
